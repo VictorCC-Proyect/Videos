@@ -150,9 +150,10 @@ export const Nadador: React.FC<
     colorBrillo?: string;
     tono?: string;
     gorra?: string | null;
+    aleta?: number;
     resalta?: { torso?: number; piernas?: number; brazos?: number; pies?: number };
   }
-> = ({ pose = POSE_PARADO, musculo = 0.85, brilla = 0, colorBrillo = C.musculoClaro, tono = C.musculo, gorra = K.cian, resalta = {}, ...prop }) => {
+> = ({ pose = POSE_PARADO, musculo = 0.85, brilla = 0, colorBrillo = C.musculoClaro, tono = C.musculo, gorra = K.cian, aleta = 0, resalta = {}, ...prop }) => {
   const m = nadMedidas(prop);
   const mat: Mat = { musculo, brilla, colorBrillo, tono };
   const rt = resalta.torso ?? 0;
@@ -252,6 +253,11 @@ export const Nadador: React.FC<
                     <sphereGeometry args={[1, 12, 10]} />
                     <meshStandardMaterial color={C.hueso} />
                   </mesh>
+                  {aleta > 0.01 ? (
+                    <group position={[0, -0.02, 0]}>
+                      <Aleta largo={m.pieL * 1.9} op={0.55 * aleta} />
+                    </group>
+                  ) : null}
                 </group>
               </Seg>
             </Seg>
@@ -355,12 +361,12 @@ export const Agua: React.FC<{ ancho: number; largo: number; t: number; op?: numb
 
 /** Corchera (línea de carril flotante) a lo largo de Z en x. */
 export const Corchera: React.FC<{ x: number; largo: number; y?: number; colores?: [string, string] }> = ({ x, largo, y = 0.02, colores = [K.amarillo, "#2f6bff"] }) => {
-  const n = Math.round(largo / 0.16);
+  const n = Math.round(largo / 0.125);
   return (
     <group position={[x, y, 0]}>
       {Array.from({ length: n }).map((_, i) => (
-        <mesh key={i} position={[0, 0, -largo / 2 + i * 0.16 + 0.08]} rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[0.05, 0.05, 0.13, 12]} />
+        <mesh key={i} position={[0, 0, -largo / 2 + i * 0.125 + 0.0625]} rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[0.05, 0.05, 0.1, 12]} />
           <meshStandardMaterial color={Math.floor(i / 4) % 2 ? colores[1] : colores[0]} roughness={0.4} />
         </mesh>
       ))}
