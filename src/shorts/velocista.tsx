@@ -46,7 +46,7 @@ const camMuslo = (b: number, a: number, z: number, x: number, y: number): Cam =>
   camara(
     [
       { b: a, p: [x + 1.3, y + 0.6, 4.6], l: [x, y + 0.15, 0], fov: 36 },
-      { b: z, p: [x + 0.22, y + 0.05, 0.62], l: [x + 0.08, y, 0], fov: 36 },
+      { b: z, p: [x + 0.3, y + 0.08, 1.05], l: [x + 0.08, y, 0], fov: 36 },
     ],
     b,
   );
@@ -54,12 +54,12 @@ const camMuslo = (b: number, a: number, z: number, x: number, y: number): Cam =>
 // 0 · Gancho: los dos atletas en la pista ------------------------------------------------------
 const Gancho: React.FC<{ textos: string[] }> = ({ textos }) => {
   const b = useBeat(textos);
-  const zV = -0.4 + 1.5 * b;
+  const zV = -0.4 + 1.1 * b;
   const zM = -0.4 + 0.55 * b;
   const cam = camara(
     [
-      { b: 0, p: [1.9, 1.2, 6.0], l: [0, 0.62, 0.2], fov: 36 },
-      { b: 1, p: [-1.0, 1.1, 5.6], l: [0, 0.65, 0.6], fov: 36 },
+      { b: 0, p: [2.3, 1.5, 7.6], l: [0, 0.86, 0.2], fov: 36 },
+      { b: 1, p: [-1.2, 1.4, 7.3], l: [0, 0.88, 0.5], fov: 36 },
     ],
     b,
   );
@@ -80,8 +80,8 @@ const Gancho: React.FC<{ textos: string[] }> = ({ textos }) => {
         cam={cam}
         b={b}
         items={[
-          { p: [X_VEL + 0.1, MV.cabeza, zV], t: "Velocista", a: 0.3, z: 1.1, o: [70, -40], color: C_VEL },
-          { p: [X_MAR - 0.1, MF.cabeza, zM], t: "Maratonista", a: 0.5, z: 1.1, o: [-70, -40], color: C_MAR },
+          { p: [X_VEL + 0.12, MV.cadera, zV], t: "Velocista", a: 0.3, z: 1.1, o: [60, 150], color: C_VEL },
+          { p: [X_MAR - 0.12, MF.cadera, zM], t: "Maratonista", a: 0.5, z: 1.1, o: [-60, 150], color: C_MAR },
         ]}
       />
       <Titular
@@ -121,8 +121,8 @@ const Fibras: React.FC<{ textos: string[] }> = ({ textos }) => {
       )
     : camara(
         [
-          { b: A, p: [0.0, 1.4, 12.0], l: [0, -0.6, 0], fov: 40 },
-          { b: 1, p: [0.5, 1.2, 10.6], l: [0, -0.55, 0], fov: 40 },
+          { b: A, p: [0.0, 1.3, 10.6], l: [0, -0.6, 0], fov: 40 },
+          { b: 1, p: [0.4, 1.1, 9.4], l: [0, -0.55, 0], fov: 40 },
         ],
         b,
       );
@@ -212,15 +212,15 @@ const Rapidas: React.FC<{ textos: string[] }> = ({ textos }) => {
       : n === 1
         ? camara(
             [
-              { b: A, p: [0.2, 0.6, 7.4], l: [0, -0.45, 0], fov: 40 },
-              { b: B, p: [-0.4, 0.5, 6.8], l: [0, -0.4, 0], fov: 40 },
+              { b: A, p: [0.2, 0.7, 9.8], l: [0, -0.5, 0], fov: 40 },
+              { b: B, p: [-0.4, 0.6, 9.2], l: [0, -0.45, 0], fov: 40 },
             ],
             b,
           )
         : camara(
             [
-              { b: B, p: [0.3, 0.6, 8.6], l: [0, -0.55, 0], fov: 40 },
-              { b: 1, p: [-0.3, 0.5, 8.3], l: [0, -0.55, 0], fov: 40 },
+              { b: B, p: [0.3, 0.5, 8.6], l: [0, -0.25, 0], fov: 40 },
+              { b: 1, p: [-0.3, 0.4, 8.3], l: [0, -0.25, 0], fov: 40 },
             ],
             b,
           );
@@ -245,11 +245,11 @@ const Rapidas: React.FC<{ textos: string[] }> = ({ textos }) => {
         ) : null}
         {n === 2 ? (
           <>
-            <F1FilaMiosina p={[0, 1.05, 0]} fase={fase} color={K.amarillo} paso={0.07} />
-            <group position={[-0.78, -1.75, 0]}>
-              <Barra3D valor={Math.max(0.02, potencia)} color={potencia > 0.4 ? C_VEL : K.rojo} alto={1.4} r={0.22} />
+            <F1FilaMiosina p={[0, 0.72, 0]} fase={fase} color={K.amarillo} paso={0.07} />
+            <group position={[-0.78, -1.3, 0]}>
+              <Barra3D valor={Math.max(0.02, potencia)} color={potencia > 0.4 ? C_VEL : K.rojo} alto={1.05} r={0.2} />
             </group>
-            <Cronometro p={[0.78, -0.85, 0.1]} frac={reloj} escala={0.82} color={C_VEL} />
+            <Cronometro p={[0.78, -0.62, 0.1]} frac={reloj} escala={0.82} color={C_VEL} />
             <Polvo b={b} radio={5} />
           </>
         ) : null}
@@ -268,13 +268,13 @@ const Rapidas: React.FC<{ textos: string[] }> = ({ textos }) => {
       ) : null}
       {n === 2 ? (
         <>
-          <Etiquetas cam={cam} b={b} items={[{ p: [-0.4, 1.35, 0.05], t: "Miosina rápida", a: B + 0.02, z: 1.1, o: [-10, -120], color: K.amarillo }]} />
+          <Etiquetas cam={cam} b={b} items={[{ p: [-0.4, 1.02, 0.05], t: "Miosina rápida", a: B + 0.02, z: 1.1, o: [-10, -120], color: K.amarillo }]} />
           <Rotulos
             cam={cam}
             b={b}
             items={[
-              { p: [-0.78, -2.0, 0.3], t: "POTENCIA", a: B + 0.03, z: 1.1, color: C_VEL, tam: 40, anton: true },
-              { p: [0.78, -1.75, 0.3], t: `${(reloj * 10).toFixed(1)} s`, a: 0.7, z: 1.1, color: "#ffffff", tam: 54, anton: true },
+              { p: [-0.78, 0.4, 0.3], t: "POTENCIA", a: B + 0.03, z: 1.1, color: C_VEL, tam: 40, anton: true },
+              { p: [0.78, -0.82, 0.4], t: `${(reloj * 10).toFixed(1)} s`, a: 0.7, z: 1.1, color: "#ffffff", tam: 50, anton: true },
             ]}
           />
         </>
@@ -346,10 +346,10 @@ const Lentas: React.FC<{ textos: string[] }> = ({ textos }) => {
             b={b}
             items={[
               { p: MITO3, t: "Mitocondrias", a: 0.5, z: 1.1, o: [60, -110], color: K.naranja },
-              { p: [FIB3[0] + 0.9, FIB3[1] - 1.1, 0.3], t: "Capilares", a: 0.66, z: 1.1, o: [40, 120], color: "#ff8a8a" },
+              { p: [FIB3[0] + 0.9, FIB3[1] - 1.1, 0.3], t: "Capilares", a: 0.66, z: 1.1, o: [-80, 120], color: "#ff8a8a" },
             ]}
           />
-          <Rotulos cam={cam} b={b} items={[{ p: [REL3[0], REL3[1] - 0.6, 0.3], t: `${horas.toFixed(1)} h`, a: 0.82, z: 1.1, color: K.cian, tam: 54, anton: true }]} />
+          <Rotulos cam={cam} b={b} items={[{ p: [REL3[0] - 0.5, REL3[1], 0.3], t: `${horas.toFixed(1)} h`, a: 0.82, z: 1.1, color: K.cian, tam: 54, anton: true, ancla: "der" }]} />
         </>
       ) : null}
       <Dato b={b} a={A + 0.02} z={0.8} t="FIBRAS LENTAS" sub="tipo I · rojas" color={ROJO} y={250} tam={104} />
@@ -367,8 +367,8 @@ const Proporcion: React.FC<{ textos: string[] }> = ({ textos }) => {
   const b = useBeat(textos);
   const cam = camara(
     [
-      { b: 0, p: [0.5, 1.2, 9.6], l: [0, -0.3, 0], fov: 38 },
-      { b: 1, p: [-0.5, 1.1, 9.1], l: [0, -0.3, 0], fov: 38 },
+      { b: 0, p: [0.5, 1.0, 9.6], l: [0, -0.62, 0], fov: 38 },
+      { b: 1, p: [-0.5, 0.9, 9.1], l: [0, -0.62, 0], fov: 38 },
     ],
     b,
   );
@@ -392,8 +392,6 @@ const Proporcion: React.FC<{ textos: string[] }> = ({ textos }) => {
         })}
         <Polvo b={b} radio={6} />
       </Escena3D>
-      <Chip b={b} a={0.02} z={1.1} t="LENTAS · TIPO I" x={290} y={300} color={ROJO} />
-      <Chip b={b} a={0.06} z={1.1} t="RÁPIDAS · TIPO II" x={790} y={300} color={BLANCO} />
       {GRUPOS.map((g, i) => {
         const op = visible(b, g.a, 1.1, 0.08);
         if (op <= 0) return null;
@@ -441,8 +439,8 @@ const Genetica: React.FC<{ textos: string[] }> = ({ textos }) => {
           )
         : camara(
             [
-              { b: B, p: [0.3, 0.6, 7.6], l: [0, -0.6, 0], fov: 40 },
-              { b: 1, p: [-0.3, 0.5, 7.2], l: [0, -0.6, 0], fov: 40 },
+              { b: B, p: [0.3, 0.5, 8.0], l: [0, -0.4, 0], fov: 40 },
+              { b: 1, p: [-0.3, 0.4, 7.6], l: [0, -0.4, 0], fov: 40 },
             ],
             b,
           );
@@ -480,8 +478,8 @@ const Genetica: React.FC<{ textos: string[] }> = ({ textos }) => {
               const on = c.ok ? c1 : 0;
               return (
                 <group key={i}>
-                  <ADNGen p={[c.x, -0.35, 0]} alto={2.6} r={0.3} giro={b * 3 + i} gen={[0.15, 0.7]} on={on} color={K.lima} op={c.ok ? 1 : 0.75} />
-                  {c.ok && ok > 0 ? <Check p={[c.x, 1.45, 0.2]} escala={1.3 * ok} /> : null}
+                  <ADNGen p={[c.x, -0.2, 0]} alto={2.2} r={0.3} giro={b * 3 + i} gen={[0.1, 0.6]} on={on} color={K.lima} op={c.ok ? 1 : 0.75} />
+                  {c.ok && ok > 0 ? <Check p={[c.x + 0.62, 0.15, 0.3]} escala={1.1 * ok} /> : null}
                 </group>
               );
             })}
@@ -510,8 +508,8 @@ const Genetica: React.FC<{ textos: string[] }> = ({ textos }) => {
           cam={cam}
           b={b}
           items={[
-            ...COPIAS.map((c) => ({ p: [c.x, -1.95, 0.2] as V3, t: c.t, a: B + 0.02, z: 1.1, color: K.tinta, tam: 34 })),
-            { p: [COPIAS[0].x, -2.25, 0.2], t: "funciona", a: 0.7, z: 1.1, color: K.lima, tam: 34 },
+            ...COPIAS.map((c) => ({ p: [c.x, 1.2, 0.2] as V3, t: c.t, a: B + 0.02, z: 1.1, color: K.tinta, tam: 34 })),
+            { p: [COPIAS[0].x + 0.62, -0.25, 0.3], t: "funciona", a: 0.72, z: 1.1, color: K.lima, tam: 32 },
           ]}
         />
       ) : null}
@@ -524,14 +522,14 @@ const Genetica: React.FC<{ textos: string[] }> = ({ textos }) => {
 // 6 · El entrenamiento las ajusta: pesas -> fibra rápida más gruesa; cardio -> más mitocondrias ------
 const XP = -0.92;
 const XC6 = 0.92;
-const FY = -0.75;
+const FY = -0.25;
 const Entreno: React.FC<{ textos: string[] }> = ({ textos }) => {
   const b = useBeat(textos);
   const cam = camara(
     [
-      { b: 0, p: [0.2, 0.7, 7.4], l: [0, -0.5, 0], fov: 40 },
-      { b: 0.3, p: [0.3, 0.8, 9.0], l: [0, -0.5, 0], fov: 40 },
-      { b: 1, p: [-0.4, 0.7, 8.7], l: [0, -0.5, 0], fov: 40 },
+      { b: 0, p: [0.2, 0.5, 8.0], l: [0, -0.7, 0], fov: 40 },
+      { b: 0.3, p: [0.3, 0.6, 9.6], l: [0, -0.7, 0], fov: 40 },
+      { b: 1, p: [-0.4, 0.5, 9.3], l: [0, -0.7, 0], fov: 40 },
     ],
     b,
   );
@@ -544,25 +542,25 @@ const Entreno: React.FC<{ textos: string[] }> = ({ textos }) => {
     <AbsoluteFill>
       <Escena3D cam={cam} niebla={[7, 22]}>
         {/* pesas */}
-        <F2Pesa p={[XP, 1.05 + alza, 0]} escala={0.62} giro={0.3} />
-        <F2Flecha a={[XP, 0.65, 0]} b={[XP, 0.35, 0]} color={C_VEL} r={0.04} op={0.4 + 0.6 * focoP} />
-        <F2Fibra p={[XP, FY, 0]} color={F2_COL.IIx} r={0.3} alto={1.9} grosor={1 + 0.65 * crece} act={0.5 * focoP * Math.pow(Math.max(0, Math.sin(b * 44)), 4)} seed="v6a" />
+        <F2Pesa p={[XP, 1.15 + alza, 0]} escala={0.62} giro={0.3} />
+        <F2Flecha a={[XP, 0.85, 0]} b={[XP, 0.68, 0]} color={C_VEL} r={0.04} op={0.4 + 0.6 * focoP} />
+        <F2Fibra p={[XP, FY, 0]} color={F2_COL.IIx} r={0.3} alto={1.6} grosor={1 + 0.65 * crece} act={0.5 * focoP * Math.pow(Math.max(0, Math.sin(b * 44)), 4)} seed="v6a" />
         {/* cardio */}
-        <group position={[XC6, 0.42, -0.2]} rotation={[0, -0.9, 0]} scale={0.48}>
+        <group position={[XC6, 0.62, -0.2]} rotation={[0, -0.9, 0]} scale={0.48}>
           <Ciclista giro={b * 26} brilla={0.25 * focoC} colorBrillo={K.cian} color={K.cian} />
         </group>
-        <F2Flecha a={[XC6, 0.65, 0]} b={[XC6, 0.35, 0]} color={K.cian} r={0.04} op={0.4 + 0.6 * focoC} />
-        <F2Fibra p={[XC6, FY, 0]} color={F2_COL.IIa} r={0.38} alto={1.9} op={0.55} mito={Math.round(14 * mito)} capilares={mito} seed="v6b" />
+        <F2Flecha a={[XC6, 0.85, 0]} b={[XC6, 0.68, 0]} color={K.cian} r={0.04} op={0.4 + 0.6 * focoC} />
+        <F2Fibra p={[XC6, FY, 0]} color={F2_COL.IIa} r={0.38} alto={1.6} op={0.55} mito={Math.round(14 * mito)} capilares={mito} seed="v6b" />
         <Polvo b={b} radio={6} />
       </Escena3D>
       <Rotulos
         cam={cam}
         b={b}
         items={[
-          { p: [XP, FY - 1.25, 0.3], t: "PESAS", a: 0.3, z: 1.1, color: C_VEL, tam: 48, anton: true },
-          { p: [XC6, FY - 1.25, 0.3], t: "CARDIO", a: 0.64, z: 1.1, color: K.cian, tam: 48, anton: true },
-          { p: [XP, FY - 1.55, 0.3], t: "+ grosor", a: 0.5, z: 1.1, color: K.tinta, tam: 34 },
-          { p: [XC6, FY - 1.55, 0.3], t: "+ mitocondrias y capilares", a: 0.8, z: 1.1, color: K.tinta, tam: 30 },
+          { p: [XP - 0.62, 0.9, 0.3], t: "PESAS", a: 0.3, z: 1.1, color: C_VEL, tam: 48, anton: true },
+          { p: [XC6 - 0.62, 0.9, 0.3], t: "CARDIO", a: 0.64, z: 1.1, color: K.cian, tam: 48, anton: true },
+          { p: [XP, FY - 1.0, 0.3], t: "+ grosor", a: 0.5, z: 1.1, color: K.tinta, tam: 34 },
+          { p: [XC6, FY - 1.0, 0.3], t: "+ mitocondrias y capilares", a: 0.8, z: 1.1, color: K.tinta, tam: 30 },
         ]}
       />
       <Chip b={b} a={0.03} z={0.32} t="EL ENTRENAMIENTO LAS AJUSTA" x={540} y={330} color={K.lima} />

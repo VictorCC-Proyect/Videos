@@ -199,8 +199,8 @@ const Hormona: React.FC<{ textos: string[] }> = ({ textos }) => {
   const cam = fuera
     ? camara(
         [
-          { b: 0, p: [0.5, -0.8, 9.4], l: [0.15, -1.35, 0], fov: 40 },
-          { b: CORTE2, p: [-0.1, -0.9, 8.8], l: [0.15, -1.35, 0], fov: 40 },
+          { b: 0, p: [0.5, -0.2, 9.4], l: [0.15, -0.7, 0], fov: 40 },
+          { b: CORTE2, p: [-0.1, -0.3, 8.8], l: [0.15, -0.7, 0], fov: 40 },
         ],
         b,
       )
@@ -271,8 +271,8 @@ const Hormona: React.FC<{ textos: string[] }> = ({ textos }) => {
           b={b}
           items={[
             { p: HIPO, t: "Hipófisis", a: CORTE2 + 0.02, z: 0.7, o: [70, 110], color: GH_C },
-            { p: [0, -2.6, 0.5], t: "GH a la sangre", a: 0.55, z: 1.1, o: [-60, -80], color: GH_C },
-            { p: [0, -4.9, 1.6], t: "Músculo", a: 0.78, z: 1.1, o: [-60, 90], color: K.lima },
+            { p: [0, -2.6, 0.5], t: "GH a la sangre", a: 0.55, z: 0.8, o: [-60, -80], color: GH_C },
+            { p: [0, -4.9, 1.6], t: "Músculo", a: 0.78, z: 1.1, o: [90, 110], color: K.lima },
           ]}
         />
       )}
@@ -341,7 +341,7 @@ const Sintesis: React.FC<{ textos: string[] }> = ({ textos }) => {
             cam={cam}
             b={b}
             items={[
-              { p: [0.3, 0.08 + 1.4 * 1.15 * valor, 0.3] as V3, ancla: "der" as const, t: baja > 0.05 ? `−${Math.round(18 * baja)} %` : "100 %", a: CORTE3 + 0.02, z: 1.1, color: K.lima, tam: 64, anton: true },
+              { p: [0.75, 1.8, 0.4] as V3, t: baja > 0.05 ? `−${Math.round(18 * baja)} %` : "100 %", a: CORTE3 + 0.02, z: 1.1, color: K.lima, tam: 64, anton: true },
               { p: [0.75, -0.3, 0.4] as V3, t: "Síntesis de proteína", a: CORTE3 + 0.02, z: 1.1, color: K.lima, tam: 32 },
             ]}
           />
