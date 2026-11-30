@@ -268,8 +268,8 @@ const MismoCrece: React.FC<{ textos: string[] }> = ({ textos }) => {
           items={[
             { p: [CL[0], CL[1] + R0 * 1.28 + 0.16, 0], t: "LIGERA", a: 0.22, z: 1.1, color: LIG, tam: 48, anton: true },
             { p: [CP[0], CP[1] + R0 * 1.28 + 0.16, 0], t: "PESADA", a: 0.22, z: 1.1, color: PES, tam: 48, anton: true },
-            { p: [CL[0], CL[1] - R0 * g - 0.14, 0.2], t: crece > 0.02 ? `+${Math.round(28 * crece)} %` : "corte del músculo", a: 0.22, z: 1.1, color: K.lima, tam: 40, anton: crece > 0.02 },
-            { p: [CP[0], CP[1] - R0 * g - 0.14, 0.2], t: crece > 0.02 ? `+${Math.round(28 * crece)} %` : "corte del músculo", a: 0.22, z: 1.1, color: K.lima, tam: 40, anton: crece > 0.02 },
+            { p: [CL[0], CL[1] - R0 * g - 0.14, 0.2], t: crece > 0.02 ? "crece" : "corte del músculo", a: 0.22, z: 1.1, color: K.lima, tam: 40, anton: crece > 0.02 },
+            { p: [CP[0], CP[1] - R0 * g - 0.14, 0.2], t: crece > 0.02 ? "crece" : "corte del músculo", a: 0.22, z: 1.1, color: K.lima, tam: 40, anton: crece > 0.02 },
           ]}
         />
       ) : null}
