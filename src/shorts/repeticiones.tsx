@@ -142,7 +142,7 @@ const Metaanalisis: React.FC<{ textos: string[] }> = ({ textos }) => {
           { p: [XL, 2.14, 0], t: "≤ 60 % 1RM", a: 0.64, z: 1.1, color: K.suave, tam: 28 },
         ]}
       />
-      <Dato b={b} a={0.02} z={1.1} t="METAANÁLISIS" sub="Brad Schoenfeld y col." color={K.lima} y={240} tam={100} />
+      <Dato b={b} a={0.02} z={1.1} t="METAANÁLISIS" color={K.lima} y={240} tam={100} />
       <Chip b={b} a={0.12} z={1.1} t="SCHOENFELD ET AL. 2017" x={540} y={1100} color={K.suave} />
     </AbsoluteFill>
   );
