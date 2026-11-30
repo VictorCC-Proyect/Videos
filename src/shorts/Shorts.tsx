@@ -21,6 +21,12 @@ import { FRUCTOSA } from "./fructosa";
 import { NEAT } from "./neat";
 import { RESPUESTA } from "./respuesta";
 import { PRINCIPIANTE } from "./principiante";
+import { AGUA } from "./agua";
+import { DORMIR5 } from "./dormir5";
+import { VELOCISTA } from "./velocista";
+import { VACACIONES } from "./vacaciones";
+import { PHELPS } from "./phelps";
+import { REPETICIONES } from "./repeticiones";
 import { FATIGA } from "./fatiga";
 import { HIPERTROFIA } from "./hipertrofia";
 import { CONTRACCION1 } from "./contraccion1";
@@ -37,7 +43,7 @@ import { CAFEINA } from "./cafeina";
 import { PROTEINA } from "./proteina";
 import { durShort, ShortDef, ShortVista } from "./marco";
 
-export const SHORTS: ShortDef[] = [CREATINA, ARDOR, AGUJETAS, PROTEINA, CONTINUUM, CONTRACCION1, CONTRACCION2, ENERGIA1, ENERGIA2, FIBRAS1, FIBRAS2, FIBRAS3, SOMATOTIPOS, HIPERTROFIA, FATIGA, AYUNAS, CALAMBRES, SUENO, VENTANA, MTOR, INTERFERENCIA, BCAA, CARNITINA, FRUCTOSA, NEAT, RESPUESTA, PRINCIPIANTE, AYUNO, GLUCOSA, DEFICIT, MICROBIOTA, MAGNESIO, COLAGENO, CORTISOL, CAFEINA];
+export const SHORTS: ShortDef[] = [CREATINA, ARDOR, AGUJETAS, PROTEINA, CONTINUUM, CONTRACCION1, CONTRACCION2, ENERGIA1, ENERGIA2, FIBRAS1, FIBRAS2, FIBRAS3, SOMATOTIPOS, HIPERTROFIA, FATIGA, AYUNAS, CALAMBRES, SUENO, VENTANA, MTOR, INTERFERENCIA, BCAA, CARNITINA, FRUCTOSA, NEAT, RESPUESTA, PRINCIPIANTE, AGUA, DORMIR5, VELOCISTA, VACACIONES, PHELPS, REPETICIONES, AYUNO, GLUCOSA, DEFICIT, MICROBIOTA, MAGNESIO, COLAGENO, CORTISOL, CAFEINA];
 
 export { durShort };
 
