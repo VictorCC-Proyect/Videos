@@ -46,7 +46,7 @@ const camMuslo = (b: number, a: number, z: number, x: number, y: number): Cam =>
   camara(
     [
       { b: a, p: [x + 1.3, y + 0.6, 4.6], l: [x, y + 0.15, 0], fov: 36 },
-      { b: z, p: [x + 0.3, y + 0.08, 1.05], l: [x + 0.08, y, 0], fov: 36 },
+      { b: z, p: [x + 0.4, y + 0.1, 1.5], l: [x + 0.08, y, 0], fov: 36 },
     ],
     b,
   );
@@ -122,7 +122,7 @@ const Fibras: React.FC<{ textos: string[] }> = ({ textos }) => {
     : camara(
         [
           { b: A, p: [0.0, 1.3, 10.6], l: [0, -0.6, 0], fov: 40 },
-          { b: 1, p: [0.4, 1.1, 9.4], l: [0, -0.55, 0], fov: 40 },
+          { b: 1, p: [0.3, 1.1, 11.0], l: [0, -0.55, 0], fov: 40 },
         ],
         b,
       );
@@ -180,8 +180,8 @@ const Fibras: React.FC<{ textos: string[] }> = ({ textos }) => {
             cam={cam}
             b={b}
             items={[
-              { p: [-XC, R1 + 0.32, 0], t: "MARATONISTA", a: A + 0.03, z: 1.1, color: C_MAR, tam: 52, anton: true },
-              { p: [XC, R1 + 0.32, 0], t: "VELOCISTA", a: A + 0.06, z: 1.1, color: C_VEL, tam: 52, anton: true },
+              { p: [-XC, -R1 - 0.5, 0], t: "MARATONISTA", a: A + 0.03, z: 1.1, color: C_MAR, tam: 52, anton: true },
+              { p: [XC, -R1 - 0.5, 0], t: "VELOCISTA", a: A + 0.06, z: 1.1, color: C_VEL, tam: 52, anton: true },
             ]}
           />
           <Etiquetas
@@ -219,8 +219,8 @@ const Rapidas: React.FC<{ textos: string[] }> = ({ textos }) => {
           )
         : camara(
             [
-              { b: B, p: [0.3, 0.5, 8.6], l: [0, -0.25, 0], fov: 40 },
-              { b: 1, p: [-0.3, 0.4, 8.3], l: [0, -0.25, 0], fov: 40 },
+              { b: B, p: [0.3, 0.3, 8.6], l: [0, -0.35, 0], fov: 40 },
+              { b: 1, p: [-0.3, 0.2, 8.3], l: [0, -0.35, 0], fov: 40 },
             ],
             b,
           );
@@ -245,11 +245,11 @@ const Rapidas: React.FC<{ textos: string[] }> = ({ textos }) => {
         ) : null}
         {n === 2 ? (
           <>
-            <F1FilaMiosina p={[0, 0.72, 0]} fase={fase} color={K.amarillo} paso={0.07} />
-            <group position={[-0.78, -1.3, 0]}>
-              <Barra3D valor={Math.max(0.02, potencia)} color={potencia > 0.4 ? C_VEL : K.rojo} alto={1.05} r={0.2} />
+            <F1FilaMiosina p={[0, 0.55, 0]} fase={fase} color={K.amarillo} paso={0.07} />
+            <group position={[-0.78, -0.95, 0]}>
+              <Barra3D valor={Math.max(0.02, potencia)} color={potencia > 0.4 ? C_VEL : K.rojo} alto={0.78} r={0.19} />
             </group>
-            <Cronometro p={[0.78, -0.62, 0.1]} frac={reloj} escala={0.82} color={C_VEL} />
+            <Cronometro p={[0.78, -0.45, 0.1]} frac={reloj} escala={0.66} color={C_VEL} />
             <Polvo b={b} radio={5} />
           </>
         ) : null}
@@ -268,19 +268,18 @@ const Rapidas: React.FC<{ textos: string[] }> = ({ textos }) => {
       ) : null}
       {n === 2 ? (
         <>
-          <Etiquetas cam={cam} b={b} items={[{ p: [-0.4, 1.02, 0.05], t: "Miosina rápida", a: B + 0.02, z: 1.1, o: [-10, -120], color: K.amarillo }]} />
           <Rotulos
             cam={cam}
             b={b}
             items={[
-              { p: [-0.78, 0.4, 0.3], t: "POTENCIA", a: B + 0.03, z: 1.1, color: C_VEL, tam: 40, anton: true },
-              { p: [0.78, -0.82, 0.4], t: `${(reloj * 10).toFixed(1)} s`, a: 0.7, z: 1.1, color: "#ffffff", tam: 50, anton: true },
+              { p: [-0.78, 0.32, 0.3], t: "POTENCIA", a: B + 0.03, z: 1.1, color: C_VEL, tam: 40, anton: true },
+              { p: [0.78, -0.62, 0.4], t: `${(reloj * 10).toFixed(1)} s`, a: 0.7, z: 1.1, color: "#ffffff", tam: 44, anton: true },
             ]}
           />
         </>
       ) : null}
       <Dato b={b} a={A + 0.02} z={B} t="FIBRAS RÁPIDAS" sub="tipo II · gruesas" color={BLANCO} y={250} tam={100} />
-      <Dato b={b} a={B + 0.02} z={0.76} t="EXPLOSIVAS" sub="mucha potencia" color={C_VEL} y={250} tam={110} />
+      <Dato b={b} a={B + 0.02} z={0.76} t="MIOSINA RÁPIDA" sub="golpes explosivos · mucha potencia" color={C_VEL} y={250} tam={110} />
       <Dato b={b} a={0.77} z={1.1} t="EN SEGUNDOS" sub="la potencia se agota" color={K.rojo} y={250} tam={110} />
     </AbsoluteFill>
   );
@@ -417,8 +416,8 @@ const GEN5: [number, number] = [0.25, 0.85];
 const FIB5: V3 = [0.85, -0.35, 0];
 const PROTS = Array.from({ length: 12 }).map((_, i) => ({ t0: 0.3 + i * 0.016, y: -0.9 + ((i * 7) % 12) * 0.16, z: ((i * 5) % 3) * 0.12 }));
 const COPIAS = [
-  { x: -0.68, t: "Copia de mamá", ok: true },
-  { x: 0.68, t: "Copia de papá", ok: false },
+  { x: -0.8, t: "Copia de mamá", ok: true },
+  { x: 0.8, t: "Copia de papá", ok: false },
 ];
 const Genetica: React.FC<{ textos: string[] }> = ({ textos }) => {
   const b = useBeat(textos);
@@ -478,8 +477,8 @@ const Genetica: React.FC<{ textos: string[] }> = ({ textos }) => {
               const on = c.ok ? c1 : 0;
               return (
                 <group key={i}>
-                  <ADNGen p={[c.x, -0.2, 0]} alto={2.2} r={0.3} giro={b * 3 + i} gen={[0.1, 0.6]} on={on} color={K.lima} op={c.ok ? 1 : 0.75} />
-                  {c.ok && ok > 0 ? <Check p={[c.x + 0.62, 0.15, 0.3]} escala={1.1 * ok} /> : null}
+                  <ADNGen p={[c.x, -0.4, 0]} alto={2.0} r={0.3} giro={b * 3 + i} gen={[0.1, 0.6]} on={on} color={K.lima} op={c.ok ? 1 : 0.75} />
+                  {c.ok && ok > 0 ? <Check p={[c.x + 0.52, -0.05, 0.3]} escala={0.8 * ok} /> : null}
                 </group>
               );
             })}
@@ -508,8 +507,8 @@ const Genetica: React.FC<{ textos: string[] }> = ({ textos }) => {
           cam={cam}
           b={b}
           items={[
-            ...COPIAS.map((c) => ({ p: [c.x, 1.2, 0.2] as V3, t: c.t, a: B + 0.02, z: 1.1, color: K.tinta, tam: 34 })),
-            { p: [COPIAS[0].x + 0.62, -0.25, 0.3], t: "funciona", a: 0.72, z: 1.1, color: K.lima, tam: 32 },
+            ...COPIAS.map((c) => ({ p: [c.x, 0.95, 0.2] as V3, t: c.t, a: B + 0.02, z: 1.1, color: K.tinta, tam: 34 })),
+            { p: [COPIAS[0].x + 0.52, -0.38, 0.3], t: "funciona", a: 0.72, z: 1.1, color: K.lima, tam: 32 },
           ]}
         />
       ) : null}
