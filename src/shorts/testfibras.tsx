@@ -492,7 +492,7 @@ const MasB: React.FC<{ textos: string[] }> = ({ textos }) => {
 
 // 6 · Aviso: es solo un juego; la certeza es la biopsia; el entrenamiento cambia fibras (IIx -> IIa) ---
 const B6 = 0.52;
-const YM6 = MN.cadera - MN.muslo * 0.45;
+const YM6 = MN.cadera - MN.muslo * 0.38;
 const XM6 = 0.11 + MN.g * 0.3; // pierna derecha (+X)
 const PIEL6: V3 = [XM6 + 0.075, YM6, 0.02];
 const CORTE6: V3 = [0.22, -0.15, 0];
@@ -504,8 +504,8 @@ const Aviso: React.FC<{ textos: string[] }> = ({ textos }) => {
         [
           { b: 0, p: [0.9, 1.25, 5.6], l: [0, 1.05, 0], fov: 36 },
           { b: 0.17, p: [0.95, 1.15, 5.0], l: [0, 0.95, 0], fov: 36 },
-          { b: 0.3, p: [0.95, YM6 + 0.3, 2.4], l: [0.3, YM6 + 0.02, 0], fov: 36 },
-          { b: B6, p: [0.8, YM6 + 0.22, 2.0], l: [0.32, YM6, 0], fov: 36 },
+          { b: 0.3, p: [0.75, YM6 + 0.3, 2.4], l: [0.2, YM6 + 0.02, 0], fov: 36 },
+          { b: B6, p: [0.6, YM6 + 0.22, 2.0], l: [0.22, YM6, 0], fov: 36 },
         ],
         b,
       )
@@ -529,7 +529,7 @@ const Aviso: React.FC<{ textos: string[] }> = ({ textos }) => {
       <Escena3D cam={cam} fondo={K.fondo2} niebla={fuera ? undefined : [6, 22]}>
         {fuera ? (
           <>
-            <CuerpoSoma {...NEUTRO} abd={0.55} brilla={0.12} colorBrillo={K.lima} />
+            <CuerpoSoma {...NEUTRO} abd={0.85} brilla={0.12} colorBrillo={K.lima} />
             <Piso r={0.45} />
             {marc > 0 ? <TfMarcador p={[0, 2.0, 0]} escala={0.45 * marc} focoA={0.5} focoB={0.5} fase={b * 8} /> : null}
             {b > 0.2 ? <TfAguja p={PIEL6} fuera={fueraAguja} muestra={muestra} escala={0.42} inclina={0.25} /> : null}
