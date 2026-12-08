@@ -312,7 +312,7 @@ export const Milon: React.FC<{ crece: number; fuerza?: number; musculo?: number 
         })}
       </group>
       {/* el animal, atravesado sobre los hombros (de frente: cabeza a un lado) */}
-      <group position={[0, 1.55 + alza, -0.05]}>
+      <group position={[0, 1.55 + alza * mix(0.75, 1, c), -0.05]} scale={mix(0.7, 1, c)}>
         <Bovino crece={c} />
       </group>
     </group>
