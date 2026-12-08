@@ -36,6 +36,7 @@ EXTRA = [
     ("REM", "rem"),
     ("L-carnitina", "ele carnitina"),
     ("NEAT", "nit"),
+    ("FatMax", "fat max"),
     ("Michael Phelps", "Máikel Félps"),
     ("ACTN3", "a ce te ene tres"),
     ("Schoenfeld", "Shénfeld"),
