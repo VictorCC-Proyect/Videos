@@ -57,7 +57,7 @@ const Fuente: React.FC<{ b: number; a: number; t: string; y?: number }> = ({ b, 
 
 // 0 · Gancho: ciclista entrenando, vaso con bebida y un gran "?"; la camara se acerca a la boca ----
 const CABEZA0: V3 = [0, 1.7, -0.2];
-const VASO0: V3 = [0.75, 0.78, -0.7];
+const VASO0: V3 = [0.55, 0.78, -0.35];
 
 const Gancho: React.FC<{ textos: string[] }> = ({ textos }) => {
   const b = useBeat(textos);
@@ -80,12 +80,12 @@ const Gancho: React.FC<{ textos: string[] }> = ({ textos }) => {
           <meshStandardMaterial color="#2b3f45" />
         </mesh>
         <VasoBebida p={VASO0} escala={0.55} nivel={0.75} glu={1} />
-        {preg > 0.01 ? <Interrogacion p={[VASO0[0], 1.75, VASO0[2]]} escala={0.9 * preg} giro={Math.sin(b * 6) * 0.5} /> : null}
+        {preg > 0.01 ? <Interrogacion p={[VASO0[0], 1.55, VASO0[2]]} escala={0.9 * preg} giro={Math.sin(b * 6) * 0.5} /> : null}
         <Mol p={[0.08, CABEZA0[1] - 0.08, CABEZA0[2] + 0.1]} color={RECEPTOR_C} r={0.03} brillo={1.5} op={entre(b, 0.75, 0.9)} />
       </Escena3D>
       <Titular b={b} a={0.02} z={0.56} y={250} tam={96} color={K.tinta} t={<>¿Un enjuague que mejora tu <span style={{ color: K.lima }}>rendimiento</span>?</>} />
       <Chip b={b} a={0.58} z={1.1} t="SE HA ESTUDIADO" x={540} y={330} color={K.amarillo} />
-      <Rotulos cam={cam} b={b} items={[{ p: [VASO0[0] + 0.05, VASO0[1] - 0.12, VASO0[2] + 0.2], t: "BEBIDA CON CARBOHIDRATOS", a: 0.2, z: 0.6, color: BEBIDA_C, tam: 30 }]} />
+      <Rotulos cam={cam} b={b} items={[{ p: [VASO0[0] - 0.1, VASO0[1] - 0.15, VASO0[2] + 0.3], t: "BEBIDA CON CARBOHIDRATOS", a: 0.2, z: 0.6, color: BEBIDA_C, tam: 30, ancla: "der" }]} />
     </AbsoluteFill>
   );
 };
@@ -106,8 +106,8 @@ const Enjuague: React.FC<{ textos: string[] }> = ({ textos }) => {
   const b = useBeat(textos);
   const cam = camara(
     [
-      { b: 0, p: [0.45, 2.3, 5.2], l: [0.1, 0.0, 0.2], fov: 40 },
-      { b: 0.5, p: [-0.4, 2.2, 5.0], l: [0.1, 0.0, 0.2], fov: 40 },
+      { b: 0, p: [0.45, 2.4, 5.9], l: [0.1, 0.05, 0.2], fov: 40 },
+      { b: 0.5, p: [-0.4, 2.3, 5.7], l: [0.1, 0.05, 0.2], fov: 40 },
       { b: 0.64, p: [0.5, 1.2, 6.0], l: [0, -0.55, 0.5], fov: 40 },
       { b: 1, p: [0.7, 1.3, 6.2], l: [0, -0.55, 0.5], fov: 40 },
     ],
@@ -145,7 +145,7 @@ const Enjuague: React.FC<{ textos: string[] }> = ({ textos }) => {
           </group>
         ) : null}
         {b > 0.45 ? <VasoBebida p={ESCUPE} escala={0.7 * entre(b, 0.45, 0.52)} nivel={0.3 * entre(b, 0.62, 0.7)} /> : null}
-        <Cronometro p={[-0.72, 1.3, 0]} r={0.3 * entre(b, 0.14, 0.2)} f={crono / 6} desde={0} hasta={crono / 6} color={K.lima} />
+        <Cronometro p={[0.82, 1.2, 0.2]} r={0.2 * entre(b, 0.14, 0.2) * (1 - entre(b, 0.55, 0.6))} f={crono / 6} desde={0} hasta={crono / 6} color={K.lima} />
         <Polvo b={b} radio={3} color="#ffd9e0" />
       </Escena3D>
       <Destello b={b} en={[0.68]} color={K.rojo} />
@@ -157,7 +157,7 @@ const Enjuague: React.FC<{ textos: string[] }> = ({ textos }) => {
           { p: [centro[0], centro[1] + 0.1, centro[2]], t: "Carbohidrato (glucosa)", a: 0.3, z: 0.56, o: [60, -150], color: GLU_C },
         ]}
       />
-      <Rotulos cam={cam} b={b} items={[{ p: [-0.72, 1.82, 0], t: "~10 s", a: 0.18, z: 0.6, color: K.lima, tam: 56, anton: true }]} />
+      <Rotulos cam={cam} b={b} items={[{ p: [0.82, 0.86, 0.2], t: "~10 s", a: 0.18, z: 0.58, color: K.lima, tam: 48, anton: true }]} />
       <Dato b={b} a={0.03} z={0.56} t="ENJUAGAR" sub="unos segundos" color={BEBIDA_C} y={250} tam={100} />
       <Chip b={b} a={0.56} z={0.68} t="Y SE ESCUPE" x={540} y={330} color={BEBIDA_C} />
       <Sello b={b} a={0.68} z={1.1} t="NO SE TRAGA" y={270} />
