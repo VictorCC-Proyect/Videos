@@ -49,7 +49,7 @@ const PastoCorre: React.FC<{ avance: number }> = ({ avance }) => (
 );
 
 // 0 · Gancho: futbolista con balón; a los lados, velocista y maratonista con "?" ---------------------
-const XS = 1.4;
+const XS = 1.15;
 const ZS = -0.9;
 const ES = 0.6;
 const Gancho: React.FC<{ textos: string[] }> = ({ textos }) => {
@@ -120,7 +120,7 @@ const Gancho: React.FC<{ textos: string[] }> = ({ textos }) => {
 
 // 1 · Las dos: zoom al muslo -> corte con fibras mezcladas + libro de Holway ------------------------
 const R1 = 0.72;
-const C1: V3 = [0.42, 0.12, 0];
+const C1: V3 = [0.3, 0.05, 0];
 const LEN1 = 0.5;
 const IIX1 = 0.35;
 const Mixto: React.FC<{ textos: string[] }> = ({ textos }) => {
@@ -137,8 +137,8 @@ const Mixto: React.FC<{ textos: string[] }> = ({ textos }) => {
       )
     : camara(
         [
-          { b: A, p: [0.1, 0.5, 6.6], l: [0, 0.35, 0], fov: 40 },
-          { b: 1, p: [-0.25, 0.45, 7.2], l: [0, 0.35, 0], fov: 40 },
+          { b: A, p: [0.05, 0.5, 7.4], l: [0, 0.35, 0], fov: 40 },
+          { b: 1, p: [-0.2, 0.45, 7.9], l: [0, 0.35, 0], fov: 40 },
         ],
         b,
       );
@@ -160,7 +160,7 @@ const Mixto: React.FC<{ textos: string[] }> = ({ textos }) => {
             <group position={C1} rotation={[-0.12, -0.18, 0]}>
               <VHaz R={R1} lentas={LEN1} iix={IIX1} sale={sale} seed="fu1" />
             </group>
-            <group position={[-0.72, 0.98, 0.2]} scale={0.58 * entre(b, 0.3, 0.38)} rotation={[0, 0.2, 0]}>
+            <group position={[-0.55, 1.0, 0.2]} scale={0.58 * entre(b, 0.3, 0.38)} rotation={[0, 0.2, 0]}>
               <LibroFutbol abre={abre} brillo={entre(b, 0.5, 0.62) * 0.8} />
             </group>
             <Polvo b={b} radio={6} />
@@ -178,7 +178,7 @@ const Mixto: React.FC<{ textos: string[] }> = ({ textos }) => {
               { p: [C1[0] + pR[0], C1[1] + pR[1], 0.3], t: "Rápidas · tipo II", a: A + 0.16, z: 1.1, o: [-60, -260], color: BLANCO },
             ]}
           />
-          <Rotulos cam={cam} b={b} items={[{ p: [-0.72, 0.15, 0.3], t: "Francis Holway", a: 0.4, z: 1.1, color: K.tinta, tam: 30 }]} />
+          <Rotulos cam={cam} b={b} items={[{ p: [-0.55, 0.42, 0.3], t: "Francis Holway", a: 0.4, z: 1.1, color: K.tinta, tam: 30 }]} />
         </>
       ) : null}
       <Dato b={b} a={0.1} z={0.6} t="LAS DOS" sub="rápidas y lentas" color={K.lima} y={250} tam={120} />
@@ -239,12 +239,12 @@ const Sistemas: React.FC<{ textos: string[] }> = ({ textos }) => {
           )}
         </group>
         {seg === 0 && u > 0 && u < 1 ? <Balon p={pb} giro={[u * 20, u * 9, 0]} brillo={golpe} /> : null}
-        {seg === 1 ? <Cronometro p={[XJ - 1.0, 1.75, 0.2]} frac={reloj} escala={0.36} color={GLUCOSA_C} /> : null}
+        {seg === 1 ? <Cronometro p={[0.18, 2.1, 0.2]} frac={reloj} escala={0.3} color={GLUCOSA_C} /> : null}
         {MOTORES.map((m, i) => {
           const on = i === seg ? 1 : 0;
           const k = entre(b, S2[i] - 0.02, S2[i] + 0.04) * (i === 2 ? 1 : 1 - entre(b, S2[i + 1] - 0.02, S2[i + 1] + 0.04));
           const c = (b * (i === 0 ? 14 : i === 1 ? 10 : 6)) % 1;
-          const esc = 0.3 + 0.1 * k;
+          const esc = 0.38 + 0.14 * k;
           return (
             <group key={i} position={[XM, m.y, 0]} scale={esc}>
               {i === 0 ? <MotorFosfagenos c={c} act={0.15 + 0.85 * k * on} /> : null}
@@ -269,10 +269,10 @@ const Sistemas: React.FC<{ textos: string[] }> = ({ textos }) => {
             a: 0,
             z: 1.1,
             color: i === seg ? m.c : "#6f8a86",
-            tam: i === seg ? 32 : 24,
+            tam: i === seg ? 36 : 28,
             anton: true,
           })),
-          ...(seg === 1 ? [{ p: [XJ - 1.0, 1.32, 0.3] as V3, t: `${Math.round(reloj * 20)} s`, a: S2[1], z: S2[2], color: "#ffffff", tam: 40, anton: true }] : []),
+          ...(seg === 1 ? [{ p: [0.18, 1.72, 0.3] as V3, t: `${Math.round(reloj * 20)} s`, a: S2[1], z: S2[2], color: "#ffffff", tam: 40, anton: true }] : []),
         ]}
       />
       <Dato b={b} a={0.02} z={S2[1]} t="SALTO" sub="cabecear · fosfágenos" color={VERDE_PCR} y={250} tam={110} />
@@ -315,7 +315,7 @@ const Rapidas: React.FC<{ textos: string[] }> = ({ textos }) => {
         ) : (
           <>
             <group rotation={[0.2, b * 1.1, 0]}>
-              <F2Fibra p={[0.42, 0, 0]} color={F2_COL.IIx} r={0.62} alto={2.6} act={0.08 + 0.92 * jugada} gluco={10} seed="fu3r" />
+              <F2Fibra p={[0.42, 0, 0]} color={F2_COL.IIx} r={0.62} alto={2.6} act={0.08 + 0.6 * jugada} gluco={10} seed="fu3r" />
               <F2Fibra p={[-0.95, 0, -0.1]} color={F2_COL.I} r={0.3} alto={2.6} op={0.55} seed="fu3l" />
             </group>
             <Polvo b={b} radio={5} />
@@ -323,15 +323,14 @@ const Rapidas: React.FC<{ textos: string[] }> = ({ textos }) => {
         )}
       </Escena3D>
       <Destello b={b} en={[A]} />
-      <Destello b={b} en={JUGADAS} color={K.amarillo} />
       {!dentro ? <Chip b={b} a={0.02} z={A} t="⚡ SPRINTS Y SALTOS" x={540} y={330} color={BLANCO} /> : null}
       {dentro ? (
         <Etiquetas
           cam={cam}
           b={b}
           items={[
-            { p: [0.42, 0.9, 0.62], t: "Rápida · tipo II", a: A + 0.03, z: 1.1, o: [30, -120], color: BLANCO },
-            { p: [-0.95, -0.7, 0.3], t: "Lenta", a: A + 0.08, z: 1.1, o: [-20, 140], color: ROJO },
+            { p: [0.42, -0.5, 0.62], t: "Rápida · tipo II", a: A + 0.03, z: 1.1, o: [40, 110], color: BLANCO },
+            { p: [-0.95, -0.3, 0.3], t: "Lenta", a: A + 0.08, z: 1.1, o: [-20, 60], color: ROJO },
           ]}
         />
       ) : null}
@@ -384,7 +383,7 @@ const Lentas: React.FC<{ textos: string[] }> = ({ textos }) => {
               <MedidorFC v={v} on={sube} />
             </group>
             <Corazon p={[MED4[0], 0.72, 0.2]} escala={0.2 * entre(b, 0.2, 0.26)} pulso={pulso} brillo={0.4} />
-            <Cronometro p={[-1.55, 2.0, 0.2]} frac={min / 90} escala={0.34 * (1 - entre(b, 0.5, 0.56))} color={K.cian} />
+            <Cronometro p={[0.25, 2.15, 0.2]} frac={min / 90} escala={0.3 * (1 - entre(b, 0.5, 0.56))} color={K.cian} />
           </>
         ) : (
           <>
@@ -402,9 +401,8 @@ const Lentas: React.FC<{ textos: string[] }> = ({ textos }) => {
           cam={cam}
           b={b}
           items={[
-            { p: [-1.55, 1.58, 0.3], t: `${min} min`, a: 0.02, z: 0.5, color: K.cian, tam: 42, anton: true },
-            { p: [MED4[0], MED4[1] + 0.68, 0.3], t: "80–90 %", a: 0.3, z: A, color: K.lima, tam: 46, anton: true },
-            { p: [MED4[0], MED4[1] - 0.2, 0.3], t: "FC máx", a: 0.26, z: A, color: K.tinta, tam: 26 },
+            { p: [0.25, 1.78, 0.3], t: `${min} min`, a: 0.02, z: 0.5, color: K.cian, tam: 42, anton: true },
+                        { p: [MED4[0], MED4[1] - 0.24, 0.3], t: "80–90 % FC máx", a: 0.3, z: A, color: K.lima, tam: 30, anton: true },
           ]}
         />
       ) : (
@@ -454,13 +452,12 @@ const Recupera: React.FC<{ textos: string[] }> = ({ textos }) => {
         ],
         b,
       )
-    : camara(
-        [
-          { b: A, p: [1.5, 7.5, 9.8], l: [0, 0.4, -1.6], fov: 40 },
-          { b: 1, p: [-1.2, 7.8, 10.2], l: [0, 0.4, -1.8], fov: 40 },
-        ],
-        b,
-      );
+    : (() => {
+        const q = enRuta(lineal(b, A + 0.02, 0.97));
+        const l: V3 = [q[0] * 0.7, 0.5, q[2] * 0.7 - 0.6];
+        const g = mix(1.2, -1.0, lineal(b, A, 1));
+        return { p: [l[0] + g, l[1] + 6.2, l[2] + 8.6] as V3, l, fov: 40 };
+      })();
   const corre = sprint5(b);
   const avance = integra((x) => (x >= A ? 0 : sprint5(x) ? 60 : 10), b);
   const fase = integra((x) => (sprint5(x) ? 115 : 45), b);
@@ -521,19 +518,19 @@ const Recupera: React.FC<{ textos: string[] }> = ({ textos }) => {
 
 // 6 · Entrenar las rápidas: sprints cortos, saltos al cajón y sentadilla pesada ---------------------
 const CARTAS = [
-  { x: -1.08, t: "SPRINTS", s: "cortos", a: 0.4 },
+  { x: -0.96, t: "SPRINTS", s: "cortos", a: 0.4 },
   { x: 0, t: "SALTOS", s: "al cajón", a: 0.57 },
-  { x: 1.08, t: "SENTADILLA", s: "pesada", a: 0.68 },
+  { x: 0.96, t: "SENTADILLA", s: "pesada", a: 0.68 },
 ];
 const YC6 = 0.88;
-const AC6 = 1.05;
-const EM6 = 0.34;
+const AC6 = 1.12;
+const EM6 = 0.4;
 const Entrena1: React.FC<{ textos: string[] }> = ({ textos }) => {
   const b = useBeat(textos);
   const cam = camara(
     [
-      { b: 0, p: [0.3, 0.8, 8.6], l: [0, 0.55, 0], fov: 38 },
-      { b: 1, p: [-0.3, 0.7, 8.2], l: [0, 0.55, 0], fov: 38 },
+      { b: 0, p: [0.15, 0.8, 8.8], l: [0, 0.55, 0], fov: 38 },
+      { b: 1, p: [-0.15, 0.7, 8.5], l: [0, 0.55, 0], fov: 38 },
     ],
     b,
   );
@@ -549,7 +546,7 @@ const Entrena1: React.FC<{ textos: string[] }> = ({ textos }) => {
           const foco = i === 2 ? entre(b, c.a, c.a + 0.04) : entre(b, c.a, c.a + 0.04) * (1 - entre(b, CARTAS[i + 1].a, CARTAS[i + 1].a + 0.04));
           return (
             <group key={i} position={[c.x, YC6, 0]} scale={e}>
-              <Tarjeta3D ancho={0.98} alto={AC6} color={BLANCO} brillo={0.3 + 0.7 * foco} />
+              <Tarjeta3D ancho={0.88} alto={AC6} color={BLANCO} brillo={0.3 + 0.7 * foco} />
               <group position={[0, piso - YC6, 0.12]} scale={EM6}>
                 {i === 0 ? (
                   <group position={[0, 0, 0]} rotation={[0, Math.PI / 2, 0]}>
@@ -586,7 +583,7 @@ const Entrena1: React.FC<{ textos: string[] }> = ({ textos }) => {
           { p: [c.x, YC6 - AC6 / 2 - 0.3, 0.2] as V3, t: c.s, a: c.a, z: 1.1, color: K.tinta, tam: 26 },
         ])}
       />
-      <Etiquetas cam={cam} b={b} items={[{ p: [0.9, 1.92, 0.2], t: "Fibra rápida", a: 0.36, z: 1.1, o: [-20, -70], color: BLANCO }]} />
+      <Etiquetas cam={cam} b={b} items={[{ p: [-0.9, 1.8, 0.2], t: "Fibra rápida", a: 0.36, z: 1.1, o: [40, 75], color: BLANCO }]} />
       <Dato b={b} a={0.02} z={0.36} t="¿CÓMO ENTRENARLAS?" color={K.lima} y={250} tam={90} />
       <Dato b={b} a={0.37} z={1.1} t="RÁPIDAS" sub="potencia y fuerza" color={BLANCO} y={250} tam={104} />
     </AbsoluteFill>
@@ -613,8 +610,8 @@ const Entrena2: React.FC<{ textos: string[] }> = ({ textos }) => {
   const zc = mix(-2.2, ZQ, entre(b, A - 0.04, A + 0.06));
   const cam = camara(
     [
-      { b: 0, p: [0.5, 4.6, zc + 9.0], l: [0, 1.2, zc], fov: 40 },
-      { b: 1, p: [-0.5, 4.6, zc + 8.8], l: [0, 1.2, zc], fov: 40 },
+      { b: 0, p: [0.6, 7.0, zc + 11.2], l: [0, 0.5, zc], fov: 40 },
+      { b: 1, p: [-0.6, 7.0, zc + 11.0], l: [0, 0.5, zc], fov: 40 },
     ],
     b,
   );
@@ -633,7 +630,7 @@ const Entrena2: React.FC<{ textos: string[] }> = ({ textos }) => {
   const a = JUG7[PASES[(ip + 1) % PASES.length]].p;
   const pb = mix3(de, a, fp);
   const mito = Math.round(3 + 15 * entre(b, 0.15, 0.95));
-  const pf: V3 = [cam.l[0], cam.l[1] + 2.55, cam.l[2] + 0.6];
+  const pf: V3 = mix3(cam.p, [cam.l[0], cam.l[1] + 2.05, cam.l[2]], 0.45);
   return (
     <AbsoluteFill>
       <Escena3D cam={cam} fondo={K.fondo2} niebla={[9, 26]}>
@@ -676,7 +673,7 @@ const Entrena2: React.FC<{ textos: string[] }> = ({ textos }) => {
         {b > A ? <Balon p={[pb[0], 0.11 + Math.sin(Math.PI * fp) * 0.15, pb[2]]} giro={[b * 50, 0, b * 20]} /> : null}
         {/* fibra lenta que gana mitocondrias */}
         <group position={pf} rotation={[0, 0, Math.PI / 2]}>
-          <F2Fibra p={[0, 0, 0]} color={F2_COL.I} r={0.32} alto={3.0} op={0.6} mito={mito} capilares={entre(b, 0.5, 0.9)} seed="fu7" />
+          <F2Fibra p={[0, 0, 0]} color={F2_COL.I} r={0.15} alto={1.5} op={0.7} mito={mito} capilares={entre(b, 0.5, 0.9)} seed="fu7" />
         </group>
         <Polvo b={b} radio={8} />
       </Escena3D>
@@ -685,10 +682,9 @@ const Entrena2: React.FC<{ textos: string[] }> = ({ textos }) => {
         b={b}
         items={[
           { p: [tri, 2.15, zj], t: rapido ? "RÁPIDO" : "SUAVE", a: 0.1, z: A - 0.02, color: rapido ? C_VEL : K.cian, tam: 34, anton: true },
-          { p: [pf[0], pf[1] - 0.55, pf[2]], t: `+ mitocondrias`, a: 0.2, z: 1.1, color: K.naranja, tam: 30 },
+          { p: [pf[0], pf[1] - 0.3, pf[2]], t: "Fibra lenta: + mitocondrias", a: 0.06, z: 1.1, color: K.naranja, tam: 30 },
         ]}
       />
-      <Etiquetas cam={cam} b={b} items={[{ p: [pf[0] - 1.2, pf[1] + 0.2, pf[2] + 0.3], t: "Fibra lenta", a: 0.06, z: 1.1, o: [-20, -60], color: ROJO }]} />
       <Dato b={b} a={0.02} z={0.25} t="LENTAS" sub="y la recuperación" color={ROJO} y={250} tam={110} />
       <Dato b={b} a={0.26} z={A} t="INTERVALOS · FARTLEK" color={K.cian} y={250} tam={84} />
       <Dato b={b} a={A} z={1.1} t="ESPACIO REDUCIDO" sub="juegos en cuadro pequeño" color={K.lima} y={250} tam={96} />
