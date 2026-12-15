@@ -377,8 +377,8 @@ const Regreso: React.FC<{ textos: string[] }> = ({ textos }) => {
       : camara(
           [
             { b: R1, p: [-1.6, 1.25, 5.6], l: [0, 0.7, 0], fov: 36 },
-            { b: R2 - 0.04, p: [-0.6, 1.3, 5.0], l: [0, 0.75, 0], fov: 36 },
-            { b: 0.86, p: [0.6, 1.7, 7.2], l: [0, 0.75, -0.8], fov: 38 },
+            { b: R2 - 0.06, p: [-0.6, 1.3, 5.0], l: [0, 0.75, 0], fov: 36 },
+            { b: 0.8, p: [0.6, 1.7, 7.2], l: [0, 0.75, -0.8], fov: 38 },
             { b: 1, p: [1.0, 1.75, 7.6], l: [0, 0.75, -0.8], fov: 38 },
           ],
           b,
@@ -395,8 +395,8 @@ const Regreso: React.FC<{ textos: string[] }> = ({ textos }) => {
           <>
             <EnBascula brilla={0.25} color={K.cian} />
             <GotasSalen k={lineal(b, R1, R2 + 0.05)} n={16} />
-            <MesaNavidad p={[0.4, 0, -2.4]} b={b} giro={0.15} />
-            <Arbol p={[-1.7, 0, -2.9]} b={b} escala={1.1} />
+            <MesaNavidad p={[0.75, 0, -2.2]} b={b} giro={0.15} />
+            <Arbol p={[-1.25, 0, -2.6]} b={b} escala={1.1} />
           </>
         )}
       </Escena3D>
