@@ -16,6 +16,7 @@ import {
   VideoEnergia,
 } from "./fisio/Video";
 import { durShort, SHORTS, ShortView } from "./shorts/Shorts";
+import { CARRUSELES, CarruselView } from "./carruseles/Carruseles";
 
 // Cada <Composition> aparece en la barra lateral de Remotion Studio.
 
@@ -143,6 +144,20 @@ export const RemotionRoot: React.FC = () => {
             width={1080}
             height={1920}
             defaultProps={{ shortId: s.id }}
+          />
+        ))}
+      </Folder>
+      <Folder name="Carruseles">
+        {CARRUSELES.map((c) => (
+          <Composition
+            key={c.id}
+            id={c.id}
+            component={CarruselView}
+            durationInFrames={c.diapos.length}
+            fps={FPS}
+            width={1080}
+            height={1350}
+            defaultProps={{ cId: c.id }}
           />
         ))}
       </Folder>

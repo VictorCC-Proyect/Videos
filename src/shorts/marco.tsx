@@ -51,7 +51,7 @@ const CSS_FUENTES = `
 @font-face { font-family: "InterV"; src: url("${staticFile("fonts/Inter.woff2")}") format("woff2"); font-weight: 100 900; }
 `;
 
-const Fuentes: React.FC = () => {
+export const Fuentes: React.FC = () => {
   const [h] = useState(() => delayRender("fuentes"));
   useEffect(() => {
     Promise.all([document.fonts.load(`40px "Anton"`), document.fonts.load(`900 40px "InterV"`)])
