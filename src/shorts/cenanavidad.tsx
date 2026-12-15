@@ -23,7 +23,7 @@ const COMIDA_C = K.naranja;
 const FONDO_NAV = "#3a1a1c";
 
 /** Lectura de la báscula como cambio respecto al día anterior (HTML fijo en pantalla). */
-const Pantalla: React.FC<{ b: number; a: number; z: number; kg: number; color?: string; y?: number }> = ({ b, a, z, kg, color = K.lima, y = 960 }) => {
+const Pantalla: React.FC<{ b: number; a: number; z: number; kg: number; color?: string; y?: number; baja?: boolean }> = ({ b, a, z, kg, color = K.lima, y = 960, baja = false }) => {
   const op = visible(b, a, z, 0.06);
   if (op <= 0) return null;
   return (
@@ -41,7 +41,7 @@ const Pantalla: React.FC<{ b: number; a: number; z: number; kg: number; color?: 
         }}
       >
         <div style={{ fontFamily: INTER, fontWeight: 900, fontSize: 34, color: K.suave }}>BÁSCULA</div>
-        <div style={{ fontFamily: ANTON, fontSize: 88, lineHeight: 1.05, color, fontVariantNumeric: "tabular-nums" }}>+{kg.toFixed(1)} kg</div>
+        <div style={{ fontFamily: ANTON, fontSize: 88, lineHeight: 1.05, color, fontVariantNumeric: "tabular-nums" }}>{kg >= 0.9 ? "+1 a 2 kg" : kg > 0.12 ? (baja ? "▼ bajando" : "▲ subiendo") : "normal"}</div>
       </div>
     </div>
   );
@@ -402,7 +402,7 @@ const Regreso: React.FC<{ textos: string[] }> = ({ textos }) => {
       </Escena3D>
       <Destello b={b} en={[R1]} color={K.cian} />
       <Chip b={b} a={0.03} z={R1} t="VUELVES A TU RUTINA" x={540} y={1150} color={K.lima} />
-      <Pantalla b={b} a={R1} z={1.1} kg={kg} color={K.cian} />
+      <Pantalla b={b} a={R1} z={1.1} kg={kg} color={K.cian} baja />
       <Chip b={b} a={R1 + 0.04} z={R2} t="EN UNOS DÍAS 💧" x={540} y={1150} color={K.cian} />
       <Dato b={b} a={R1 + 0.06} z={R2 + 0.02} t="Se va solito" sub="al volver a comer normal" color={K.cian} y={250} tam={100} />
       <Dato b={b} a={R2} z={1.1} t="Disfruta la cena 🎄" color={K.amarillo} y={250} tam={100} />
