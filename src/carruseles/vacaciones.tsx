@@ -195,7 +195,7 @@ const Fuerza: React.FC = () => {
           <Medidor nivel={0.55} color={CARDIO} alto={1.3} ancho={0.36} />
         </group>
       </Escena3D>
-      <Etiquetas cam={cam} b={1} items={[{ p: [AX + 0.12, 1.47, 0.0], t: "Sistema nervioso", a: 0, z: 2, o: [140, -60], color: F2_COL.nervio }]} />
+      <Etiquetas cam={cam} b={1} items={[{ p: [AX + 0.12, 1.47, 0.0], t: "Sistema nervioso", a: 0, z: 2, o: [150, 230], color: F2_COL.nervio }]} />
       <Rotulos
         cam={cam}
         b={1}
