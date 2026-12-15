@@ -302,12 +302,12 @@ const GrasaReal: React.FC<{ textos: string[] }> = ({ textos }) => {
   const una = entre(b, 0.55, 0.62);
   const cam = camara(
     [
-      { b: 0, p: [XD + 0.5, 1.15, 4.6], l: [XD * 0.8, 0.98, 0], fov: 40 },
-      { b: 0.5, p: [XD + 0.1, 1.1, 4.3], l: [XD * 0.8, 0.98, 0], fov: 40 },
-      { b: 0.6, p: [-XD - 0.1, 1.1, 4.4], l: [-XD * 0.8, 0.98, 0], fov: 40 },
-      { b: 0.76, p: [-XD - 0.4, 1.1, 4.6], l: [-XD * 0.8, 0.98, 0], fov: 40 },
-      { b: 0.9, p: [0, 1.05, 6.6], l: [0, 0.92, 0], fov: 40 },
-      { b: 1, p: [0.25, 1.05, 6.8], l: [0, 0.92, 0], fov: 40 },
+      { b: 0, p: [XD + 0.5, 1.15, 4.6], l: [XD * 0.8, 0.86, 0], fov: 40 },
+      { b: 0.5, p: [XD + 0.1, 1.1, 4.3], l: [XD * 0.8, 0.86, 0], fov: 40 },
+      { b: 0.6, p: [-XD - 0.1, 1.1, 4.4], l: [-XD * 0.8, 0.86, 0], fov: 40 },
+      { b: 0.76, p: [-XD - 0.4, 1.1, 4.6], l: [-XD * 0.8, 0.86, 0], fov: 40 },
+      { b: 0.9, p: [0, 1.05, 6.6], l: [0, 0.8, 0], fov: 40 },
+      { b: 1, p: [0.25, 1.05, 6.8], l: [0, 0.8, 0], fov: 40 },
     ],
     b,
   );
@@ -345,7 +345,7 @@ const GrasaReal: React.FC<{ textos: string[] }> = ({ textos }) => {
         cam={cam}
         b={b}
         items={[
-          { p: [XD - rD * 0.6, Y_ADI - rD * 0.5, 0.2], t: "Célula de grasa", a: 0.2, z: 0.5, o: [-80, 110], color: GRASA_C },
+          { p: [XD - rD * 0.6, Y_ADI - rD * 0.5, 0.2], t: "Célula de grasa", a: 0.2, z: 0.5, o: [-130, -10], color: GRASA_C },
           { p: [-XD + 0.2, Y_ADI + 0.1, 0.25], t: "Casi igual", a: 0.64, z: 0.86, o: [80, -70], color: GRASA_C },
         ]}
       />

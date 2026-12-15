@@ -418,8 +418,8 @@ const FuerzaAguanta: React.FC<{ textos: string[] }> = ({ textos }) => {
           cam={cam}
           b={b}
           items={[
-            { p: [BX - 0.55, 1.75, 0], t: "FUERZA", a: F2 + 0.02, z: 1.1, color: FUERZA, tam: 50, anton: true },
-            { p: [BX + 0.55, 1.75, 0], t: "CARDIO", a: F2 + 0.02, z: 1.1, color: CARDIO, tam: 50, anton: true },
+            { p: [BX - 0.55, 1.68, 0.3], t: "FUERZA", a: F2 + 0.02, z: 1.1, color: FUERZA, tam: 50, anton: true },
+            { p: [BX + 0.55, 1.68, 0.3], t: "CARDIO", a: F2 + 0.02, z: 1.1, color: CARDIO, tam: 50, anton: true },
           ]}
         />
       ) : null}
@@ -493,8 +493,8 @@ const Consejo: React.FC<{ textos: string[] }> = ({ textos }) => {
           cam={cam}
           b={b}
           items={[
-            { p: [MX - 0.55, 1.75, 0], t: "FUERZA", a: C2 + 0.02, z: 1.1, color: FUERZA, tam: 50, anton: true },
-            { p: [MX + 0.55, 1.75, 0], t: "CARDIO", a: C2 + 0.02, z: 1.1, color: CARDIO, tam: 50, anton: true },
+            { p: [MX - 0.55, 1.68, 0.3], t: "FUERZA", a: C2 + 0.02, z: 1.1, color: FUERZA, tam: 50, anton: true },
+            { p: [MX + 0.55, 1.68, 0.3], t: "CARDIO", a: C2 + 0.02, z: 1.1, color: CARDIO, tam: 50, anton: true },
           ]}
         />
       ) : null}
