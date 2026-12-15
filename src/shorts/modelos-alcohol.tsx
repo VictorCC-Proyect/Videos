@@ -454,7 +454,7 @@ export const LineaSueno: React.FC<{ hasta: number; alterada: number; ancho?: num
         <boxGeometry args={[0.01, alto + 0.25, 0.01]} />
         <meshBasicMaterial color="#ffffff" transparent opacity={0.35} />
       </mesh>
-      {fantasma > 0.01 ? <Tubo puntos={ptsF} radio={0.008} color="#9fb8ff" opacidad={0.45 * fantasma} segmentos={200} /> : null}
+      {fantasma > 0.01 ? <Tubo puntos={ptsF} radio={0.011} color="#dfe8ff" emisivo={0.4} opacidad={0.8 * fantasma} segmentos={200} /> : null}
       <Tubo puntos={pts1} radio={0.016} color={K.cian} emisivo={0.6} segmentos={200} />
       {pts2.length ? <Tubo puntos={pts2} radio={0.018} color={new THREE.Color(K.cian).lerp(new THREE.Color(K.rojo), alterada).getStyle()} emisivo={0.7} segmentos={220} /> : null}
     </group>

@@ -147,7 +147,7 @@ const Sintesis: React.FC<{ textos: string[] }> = ({ textos }) => {
     [
       { b: CORTE1, p: [0.6, 1.0, 6.4], l: [0, 0.85, 0], fov: 40 },
       { b: 0.66, p: [-0.4, 1.1, 5.8], l: [0, 0.85, 0], fov: 40 },
-      { b: 1, p: [0.4, 1.2, 4.3], l: [0, 0.45, 0], fov: 40 },
+      { b: 1, p: [0.4, 1.15, 4.4], l: [0, 0.2, 0], fov: 40 },
     ],
     b,
   );
@@ -231,7 +231,7 @@ const Freno: React.FC<{ textos: string[] }> = ({ textos }) => {
         items={[
           { p: ETANOLES[3].a, t: "Alcohol (etanol)", a: 0.24, z: 0.56, o: [-40, -120], color: ETANOL_C },
           { p: [RIBOS[1][0], RIBOS[1][1] - 0.1, RIBOS[1][2]], t: "Ribosomas: se frenan", a: 0.42, z: 0.62, o: [-30, 150], color: "#b0bcbb" },
-          { p: [SH[0] + 0.1, SH[1] + 0.3, SH[2]], t: "Batido de proteína", a: 0.66, z: 1, o: [40, -110], color: K.lima },
+          { p: [SH[0] + 0.25, SH[1] + 0.1, SH[2]], t: "Batido de proteína", a: 0.66, z: 1, o: [80, 40], color: K.lima },
           { p: [RIBOS[2][0], RIBOS[2][1] + 0.5, RIBOS[2][2]], t: "Aminoácidos sin usar", a: 0.76, z: 1, o: [-20, 140], color: K.cian },
         ]}
       />
@@ -271,10 +271,10 @@ const Sueno: React.FC<{ textos: string[] }> = ({ textos }) => {
         {panel > 0.01 ? (
           <group position={H} scale={[1, panel, 1]}>
             <mesh position={[0, -0.45, -0.06]}>
-              <boxGeometry args={[2.35, 1.35, 0.04]} />
+              <boxGeometry args={[1.95, 1.35, 0.04]} />
               <meshPhysicalMaterial color="#0c2328" transparent opacity={0.9} roughness={0.6} />
             </mesh>
-            <LineaSueno hasta={hasta} alterada={1} fantasma={fant} ancho={2.05} />
+            <LineaSueno hasta={hasta} alterada={1} fantasma={fant} ancho={1.7} />
           </group>
         ) : null}
       </Escena3D>
@@ -283,11 +283,11 @@ const Sueno: React.FC<{ textos: string[] }> = ({ textos }) => {
           cam={cam}
           b={b}
           items={[
-            { p: [H[0] - 1.1, H[1] + 0.06, H[2]], t: "Despierto", a: 0.27, z: 0.72, color: K.amarillo, tam: 24, ancla: "izq" },
-            { p: [H[0] - 1.1, H[1] - 1.0, H[2]], t: "Profundo", a: 0.27, z: 0.72, color: "#7f9fff", tam: 24, ancla: "izq" },
-            { p: [H[0] - 0.5, H[1] + 0.2, H[2]], t: "1.ª mitad", a: 0.3, z: 0.72, color: K.cian, tam: 32 },
-            { p: [H[0] + 0.5, H[1] + 0.2, H[2]], t: "2.ª mitad", a: 0.4, z: 0.72, color: K.rojo, tam: 32 },
-            { p: [H[0] + 0.55, H[1] - 1.0, H[2]], t: "-- sin alcohol", a: 0.56, z: 0.72, color: "#9fb8ff", tam: 22 },
+            { p: [H[0] - 0.9, H[1] + 0.06, H[2]], t: "Despierto", a: 0.27, z: 0.72, color: K.amarillo, tam: 24, ancla: "izq" },
+            { p: [H[0] - 0.9, H[1] - 0.98, H[2]], t: "Profundo", a: 0.27, z: 0.72, color: "#7f9fff", tam: 24, ancla: "izq" },
+            { p: [H[0] - 0.42, H[1] + 0.2, H[2]], t: "1.ª mitad", a: 0.3, z: 0.72, color: K.cian, tam: 32 },
+            { p: [H[0] + 0.42, H[1] + 0.2, H[2]], t: "2.ª mitad", a: 0.4, z: 0.72, color: K.rojo, tam: 32 },
+            { p: [H[0] + 0.42, H[1] - 0.83, H[2]], t: "línea tenue: sin alcohol", a: 0.56, z: 0.72, color: "#c9d6ff", tam: 22 },
           ]}
         />
       ) : null}
@@ -333,8 +333,8 @@ const Deshidrata: React.FC<{ textos: string[] }> = ({ textos }) => {
       )
     : camara(
         [
-          { b: 0, p: [0.7, 0.5, 8.6], l: [0, 0.35, 0], fov: 42 },
-          { b: 0.12, p: [0.6, 0.6, 8.2], l: [0, 0.4, 0], fov: 42 },
+          { b: 0, p: [0.7, 1.5, 8.6], l: [0, 1.4, 0], fov: 42 },
+          { b: 0.12, p: [0.6, 1.5, 8.2], l: [0, 1.4, 0], fov: 42 },
           { b: 0.24, p: [0.6, 2.25, 3.3], l: [0, 2.05, 0], fov: 40 },
           { b: 0.4, p: [0.3, 2.2, 3.2], l: [0, 2.0, 0], fov: 40 },
           { b: 0.52, p: [0.6, -0.9, 5.2], l: [0, -1.0, 0], fov: 40 },
@@ -389,7 +389,7 @@ const Deshidrata: React.FC<{ textos: string[] }> = ({ textos }) => {
             { p: [-0.85, RIN_Y + 0.2, 0.3], t: "Riñones", a: 0.04, z: 0.2, o: [-30, -80], color: "#ff9aa5" },
             { p: ETA_HIP[1], t: "Alcohol", a: 0.26, z: 0.44, o: [70, -60], color: ETANOL_C },
             { p: [-0.85, RIN_Y + 0.2, 0.3], t: "Riñones", a: 0.46, z: CORTE, o: [-30, -90], color: "#ff9aa5" },
-            { p: [0.12, RIN_Y - 1.8, 0.25], t: "Más orina", a: 0.54, z: CORTE, o: [70, 20], color: K.cian },
+            { p: [0.2, RIN_Y - 1.0, 0.25], t: "Más orina", a: 0.54, z: CORTE, o: [80, -20], color: K.cian },
           ]}
         />
       ) : null}
@@ -412,8 +412,8 @@ const Mensaje: React.FC<{ textos: string[] }> = ({ textos }) => {
   const cam = fin
     ? camara(
         [
-          { b: CORTE, p: [0.7, 1.25, 4.8], l: [0.15, 0.9, 0], fov: 38 },
-          { b: 1, p: [0.35, 1.2, 4.0], l: [0.15, 0.92, 0], fov: 38 },
+          { b: CORTE, p: [0.7, 1.2, 5.6], l: [0.15, 1.0, 0], fov: 38 },
+          { b: 1, p: [0.35, 1.15, 5.0], l: [0.15, 1.0, 0], fov: 38 },
         ],
         b,
       )
