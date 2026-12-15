@@ -219,7 +219,7 @@ const Mito5: React.FC = () => {
         cam={cam}
         b={1}
         items={[
-          { p: [-1.2, 0.9, 0.3], t: "Cardio moderado", a: 0, z: 2, o: [-30, -190], color: K.cian },
+          { p: [-1.2, 0.9, 0.3], t: "Cardio moderado", a: 0, z: 2, o: [30, -200], color: K.cian },
           { p: [1.2, 1.2, 0.2], t: "Fuerza", a: 0, z: 2, o: [-30, -190], color: K.lima },
         ]}
       />

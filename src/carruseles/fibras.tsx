@@ -48,7 +48,7 @@ const IlusPortada: React.FC = () => (
       <Flex rx={-1.57} brilla={0.2} colorBrillo={FC_TXT.I} />
       <Piso r={0.7} color={K.lima} brillo={0.6} />
     </group>
-    <group position={[0.78, 1.0, 0.5]} rotation={[0.12, -0.4, 0.1]}>
+    <group position={[0.68, 1.0, 0.5]} rotation={[0.12, -0.4, 0.1]}>
       <Halo p={[0, 0, -0.75]} r={1.0} color={FC.IIa} op={0.2} />
       <CorteTri R={0.58} largo={0.9} fr={[0.36, 0.33]} seed="por" />
     </group>
@@ -61,7 +61,7 @@ const camHilos: Cam = { p: [0.5, 0.9, 8.6], l: [0.2, 0.0, 0], fov: 40 };
 const IlusHilos: React.FC = () => (
   <>
     <Escena3D cam={camHilos} fondo="#22101a">
-      <group position={[0.55, 0, 0]} rotation={[0.15, -0.55, 0.05]}>
+      <group position={[0.3, 0, 0]} rotation={[0.15, -0.55, 0.05]}>
         <MusculoHilos />
       </group>
     </Escena3D>
@@ -70,7 +70,7 @@ const IlusHilos: React.FC = () => (
       b={1}
       items={[
         { p: [-1.0, 0.75, 0.9], t: "Músculo", a: 0, z: 2, o: [-30, -110], color: K.lima },
-        { p: [0.95, 0.25, -0.25], t: "Haz", a: 0, z: 2, o: [-70, 120], color: K.lima },
+        { p: [0.95, 0.3, -0.05], t: "Haz", a: 0, z: 2, o: [-70, 120], color: K.lima },
       ]}
     />
     <Rotulo t="FIBRAS = HILOS" x={800} y={430} color={K.lima} />
@@ -134,7 +134,7 @@ const IlusTipoIIx: React.FC = () => (
         <Halo p={[0, 0, -0.7]} r={1.1} color="#ffffff" op={0.12} />
         <FibraTipo tipo="IIx" L={1.9} R={0.46} mito={2} brillo={0.4} seed="t3" />
       </group>
-      <Rayo p={[1.3, 1.65, 0.6]} escala={0.6} giro={-0.2} />
+      <Rayo p={[1.2, 1.6, 0.6]} escala={0.6} giro={-0.2} />
       <Rayo p={[0.35, 0.35, 0.6]} escala={0.5} giro={0.3} />
     </Escena3D>
     <Rotulo t="EXPLOSIÓN" x={540} y={950} color={FC_TXT.IIx} />
@@ -151,8 +151,8 @@ const IlusMezcla: React.FC = () => (
         <Halo p={[0, 0, -1.0]} r={1.45} color={K.lima} op={0.1} />
         <CorteTri R={1.05} largo={1.2} fr={[0.38, 0.33]} mito={0.9} seed="mz" />
       </group>
-      <F2ADN p={[-1.55, 0.05, 0.3]} alto={2.1} r={0.3} giro={0.6} brillo={0.45} />
-      <group position={[1.55, 0.05, 0.3]} rotation={[0, 0, Math.PI / 2 - 0.25]}>
+      <F2ADN p={[-1.42, 0.05, 0.3]} alto={2.1} r={0.3} giro={0.6} brillo={0.45} />
+      <group position={[1.42, 0.05, 0.3]} rotation={[0, 0, Math.PI / 2 - 0.25]}>
         <F2Pesa p={[0, 0, 0]} escala={0.95} giro={0.5} />
       </group>
     </Escena3D>

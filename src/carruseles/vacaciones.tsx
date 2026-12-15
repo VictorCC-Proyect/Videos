@@ -149,7 +149,7 @@ const Semanas23: React.FC = () => {
         cam={cam}
         b={1}
         items={[
-          { p: f2Polilinea(VASO, 0.6), t: "Sangre", a: 0, z: 2, o: [120, 40], color: "#ff8f9a" },
+          { p: f2Polilinea(VASO, 0.4), t: "Sangre", a: 0, z: 2, o: [110, -30], color: "#ff8f9a" },
           { p: [FIB[0] - 0.18, FIB[1] + 0.55, 0.4], t: "Mitocondrias", a: 0, z: 2, o: [-60, -170], color: K.naranja },
         ]}
       />
@@ -195,7 +195,7 @@ const Fuerza: React.FC = () => {
           <Medidor nivel={0.55} color={CARDIO} alto={1.3} ancho={0.36} />
         </group>
       </Escena3D>
-      <Etiquetas cam={cam} b={1} items={[{ p: [AX, 1.72, 0.05], t: "Sistema nervioso", a: 0, z: 2, o: [40, -120], color: F2_COL.nervio }]} />
+      <Etiquetas cam={cam} b={1} items={[{ p: [AX + 0.12, 1.47, 0.0], t: "Sistema nervioso", a: 0, z: 2, o: [-210, 60], color: F2_COL.nervio }]} />
       <Rotulos
         cam={cam}
         b={1}
@@ -233,9 +233,9 @@ const Memoria: React.FC = () => {
 
 // 6 · Cómo mantenerte: entrena, proteína, duerme, camina -------------------------------------------
 const GX = 0.95;
-const GY = [0.85, -0.4];
+const GY = [0.75, -0.32];
 const Mantener: React.FC = () => {
-  const cam: Cam = { p: [0, 1.6, 6.4], l: [0, 0.3, 0], fov: 40 };
+  const cam: Cam = { p: [0, 1.6, 6.6], l: [0, 0.22, 0], fov: 40 };
   return (
     <AbsoluteFill>
       <Escena3D cam={cam} fondo={K.fondo2}>
@@ -263,10 +263,10 @@ const Mantener: React.FC = () => {
         cam={cam}
         b={1}
         items={[
-          { p: [-GX, GY[0] - 0.22, 0.6], t: "ENTRENA", a: 0, z: 2, color: FUERZA, tam: 46, anton: true },
-          { p: [GX, GY[0] - 0.22, 0.6], t: "PROTEÍNA", a: 0, z: 2, color: K.lima, tam: 46, anton: true },
-          { p: [-GX, GY[1] - 0.22, 0.6], t: "DUERME", a: 0, z: 2, color: "#8fa8ff", tam: 46, anton: true },
-          { p: [GX, GY[1] - 0.22, 0.6], t: "CAMINA", a: 0, z: 2, color: CARDIO, tam: 46, anton: true },
+          { p: [-GX, GY[0] - 0.17, 0.6], t: "ENTRENA", a: 0, z: 2, color: FUERZA, tam: 46, anton: true },
+          { p: [GX, GY[0] - 0.17, 0.6], t: "PROTEÍNA", a: 0, z: 2, color: K.lima, tam: 46, anton: true },
+          { p: [-GX, GY[1] - 0.17, 0.6], t: "DUERME", a: 0, z: 2, color: "#8fa8ff", tam: 46, anton: true },
+          { p: [GX, GY[1] - 0.17, 0.6], t: "CAMINA", a: 0, z: 2, color: CARDIO, tam: 46, anton: true },
         ]}
       />
     </AbsoluteFill>
