@@ -198,7 +198,7 @@ export const EscenaCompartir: React.FC<{
   return (
     <AbsoluteFill>
       <Escena3D cam={cam}>
-        <group rotation={[0, -0.4 + b * 1.0, 0]} position={[0, -0.6, 0]}>
+        <group rotation={[0, -0.4 + b * 1.0, 0]} position={[0, -1.05, 0]}>
           <Atleta ej="flex" k={Math.sin(b * 8) * 0.5 + 0.5} brilla={0.5} colorBrillo={K.lima} />
           <Piso />
         </group>
