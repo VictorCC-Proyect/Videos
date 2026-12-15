@@ -33,7 +33,15 @@ export const K = {
   amarillo: "#ffd23f",
 };
 
-export type ShortDef = { id: string; titulo: string; planos: PlanoDef[] };
+/**
+ * `gancho` (formato 2): portada con la pregunta-gancho grande al centro durante los primeros
+ * ~2 s (el primer cuadro sirve de miniatura), sin fundido de entrada y con la @ pequeña en una
+ * esquina. `aviso`: texto pequeño fijo durante todo el video.
+ */
+export type ShortDef = { id: string; titulo: string; planos: PlanoDef[]; gancho?: React.ReactNode; aviso?: string };
+
+/** Cuadros que dura la portada del gancho (formato 2). */
+export const PORTADA = 66;
 export const durShort = (s: ShortDef) => s.planos.reduce((a, p) => a + durPlano(p), 0);
 
 // ---- Fuentes -------------------------------------------------------------
@@ -266,8 +274,9 @@ const bloques = (texto: string, desde: number, dur: number): Bloque[] => {
   return out;
 };
 
-const Subtitulos: React.FC<{ textos: string[] }> = ({ textos }) => {
+const Subtitulos: React.FC<{ textos: string[]; desde?: number }> = ({ textos, desde = 0 }) => {
   const frame = useCurrentFrame();
+  if (frame < desde) return null;
   let inicio = 0;
   const todos: Bloque[] = [];
   textos.forEach((t) => {
@@ -312,11 +321,11 @@ const Subtitulos: React.FC<{ textos: string[] }> = ({ textos }) => {
 
 // ---- Composicion ---------------------------------------------------------
 
-const PlanoVertical: React.FC<{ plano: PlanoDef }> = ({ plano }) => {
+const PlanoVertical: React.FC<{ plano: PlanoDef; primero?: boolean }> = ({ plano, primero = false }) => {
   const frame = useCurrentFrame();
   const dur = durPlano(plano);
   const op = Math.min(
-    interpolate(frame, [0, FADE], [0, 1], { extrapolateRight: "clamp" }),
+    primero ? 1 : interpolate(frame, [0, FADE], [0, 1], { extrapolateRight: "clamp" }),
     interpolate(frame, [dur - FADE, dur], [1, 0], { extrapolateLeft: "clamp" }),
   );
   const E = plano.Escena;
@@ -325,7 +334,7 @@ const PlanoVertical: React.FC<{ plano: PlanoDef }> = ({ plano }) => {
       <AbsoluteFill style={{ opacity: op, transform: `scale(${1.04 - 0.04 * op})` }}>
         <E textos={plano.textos} />
       </AbsoluteFill>
-      <Subtitulos textos={plano.textos} />
+      <Subtitulos textos={plano.textos} desde={primero ? PORTADA - 6 : 0} />
       <Narracion textos={plano.textos} />
     </AbsoluteFill>
   );
@@ -351,6 +360,77 @@ const Marca: React.FC = () => (
   </div>
 );
 
+/** @ pequeña en la esquina superior derecha (formato 2). */
+const MarcaEsquina: React.FC = () => (
+  <div
+    style={{
+      position: "absolute",
+      top: 150,
+      right: 40,
+      fontFamily: INTER,
+      fontWeight: 800,
+      fontSize: 28,
+      color: "rgba(244,247,242,0.8)",
+      background: "rgba(4,12,14,0.45)",
+      padding: "8px 18px",
+      borderRadius: 999,
+    }}
+  >
+    {canal.handle}
+  </div>
+);
+
+/** Portada: pregunta-gancho enorme al centro, legible desde el cuadro 0 (miniatura). */
+const Portada: React.FC<{ t: React.ReactNode }> = ({ t }) => {
+  const frame = useCurrentFrame();
+  if (frame >= PORTADA) return null;
+  const sale = interpolate(frame, [PORTADA - 14, PORTADA], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <AbsoluteFill style={{ opacity: 1 - sale }}>
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 48%, rgba(4,12,14,0.55) 0%, rgba(4,12,14,0.82) 70%)" }} />
+      <AbsoluteFill style={{ display: "flex", alignItems: "center", justifyContent: "center", padding: "0 60px" }}>
+        <div
+          style={{
+            marginTop: -80,
+            textAlign: "center",
+            fontFamily: ANTON,
+            fontSize: 138,
+            lineHeight: 1.04,
+            textTransform: "uppercase",
+            color: K.tinta,
+            WebkitTextStroke: "12px #04090b",
+            paintOrder: "stroke fill",
+            textShadow: "0 14px 50px rgba(0,0,0,0.7)",
+            transform: `scale(${1 + 0.03 * (frame / PORTADA) - 0.08 * sale})`,
+          }}
+        >
+          {t}
+        </div>
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+/** Texto pequeño fijo (ej. aviso para mayores de edad). */
+const Aviso: React.FC<{ t: string }> = ({ t }) => (
+  <div
+    style={{
+      position: "absolute",
+      top: 1400,
+      left: 90,
+      right: 90,
+      textAlign: "center",
+      fontFamily: INTER,
+      fontWeight: 600,
+      fontSize: 28,
+      color: "rgba(244,247,242,0.75)",
+      textShadow: "0 2px 10px rgba(0,0,0,0.8)",
+    }}
+  >
+    {t}
+  </div>
+);
+
 const Barra: React.FC = () => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
@@ -365,13 +445,15 @@ export const ShortVista: React.FC<{ short: ShortDef }> = ({ short }) => (
   <AbsoluteFill style={{ background: K.fondo }}>
     <Fuentes />
     <Series>
-      {short.planos.map((p) => (
+      {short.planos.map((p, i) => (
         <Series.Sequence key={p.id} durationInFrames={durPlano(p)} name={p.id}>
-          <PlanoVertical plano={p} />
+          <PlanoVertical plano={p} primero={i === 0 && short.gancho !== undefined} />
         </Series.Sequence>
       ))}
     </Series>
-    <Marca />
+    {short.gancho !== undefined ? <Portada t={short.gancho} /> : null}
+    {short.aviso ? <Aviso t={short.aviso} /> : null}
+    {short.gancho !== undefined ? <MarcaEsquina /> : <Marca />}
     <Barra />
   </AbsoluteFill>
 );
