@@ -46,6 +46,8 @@ EXTRA = [
     ("Holway", "Jólguey"),
     ("Carl Lewis", "Carl Luis"),
     ("AMPK", "a, eme, pe, ka"),
+    ("NutriFit +1", "Nutrifit más uno"),
+    ("+1", "más uno"),
 ]
 
 

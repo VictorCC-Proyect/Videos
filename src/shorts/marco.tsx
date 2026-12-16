@@ -238,7 +238,7 @@ export const Destello: React.FC<{ b: number; en: number[]; color?: string }> = (
 
 type Bloque = { ini: number; fin: number; partes: { t: string; res: boolean }[] };
 
-const bloques = (texto: string, desde: number, dur: number): Bloque[] => {
+export const bloques = (texto: string, desde: number, dur: number): Bloque[] => {
   let resaltando = false;
   const items = texto
     .split(/\s+/)

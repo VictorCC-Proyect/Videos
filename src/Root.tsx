@@ -17,6 +17,7 @@ import {
 } from "./fisio/Video";
 import { durShort, SHORTS, ShortView } from "./shorts/Shorts";
 import { CARRUSELES, CarruselView } from "./carruseles/Carruseles";
+import { DURACION, PortadaNutriFit, PromoNutriFit } from "./nutrifit/promo";
 
 // Cada <Composition> aparece en la barra lateral de Remotion Studio.
 
@@ -146,6 +147,10 @@ export const RemotionRoot: React.FC = () => {
             defaultProps={{ shortId: s.id }}
           />
         ))}
+      </Folder>
+      <Folder name="NutriFit">
+        <Composition id="NutriFit-Mas-1" component={PromoNutriFit} durationInFrames={DURACION} fps={FPS} width={1080} height={1920} />
+        <Composition id="NutriFit-Portada" component={PortadaNutriFit} durationInFrames={1} fps={FPS} width={1080} height={1920} />
       </Folder>
       <Folder name="Carruseles">
         {CARRUSELES.map((c) => (
